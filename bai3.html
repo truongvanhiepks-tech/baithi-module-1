@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+    <body>
+        <table border="1" >
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Mã số sách</th>
+                    <th>Tên sách</th>
+                    <th>Năm xuất bản</th>
+                    <th>Số quyển</th>
+                    <th>Tình trạng</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="danhSachSach"></tbody>
+        </table>
+
+        <br />
+        <button onclick="themSachMoi()">Thêm sách mới</button>
+
+        <script>
+            class Sach {
+                constructor(maSach, tenSach, namXuatBan, soQuyen) {
+                    this.maSach = maSach;
+                    this.tenSach = tenSach;
+                    this.namXuatBan = Number(namXuatBan);
+                    this.soQuyen = Number(soQuyen);
+                    this.tinhTrang = this.soQuyen > 0;
+                }
+                muonSach() {
+                    if (this.soQuyen > 0) {
+                        this.soQuyen--;
+                        if (this.soQuyen === 0) this.tinhTrang = false;
+                        return true;
+                    }
+                    return false;
+                }
+            }
+
+            let danhSachSach = [
+                new Sach("12345", "Toán", 2000, 3),
+                new Sach("23456", "Văn", 1998, 4),
+                new Sach("37456", "Tiếng Anh", 1999, 5),
+            ];
+
+            function hienThiDanhSach() {
+                let dsSach = document.getElementById("danhSachSach");
+                dsSach.innerHTML = "";
+
+                danhSachSach.forEach((sach, i) => {
+                    let trangThaiText = sach.tinhTrang
+                        ? "true"
+                        : "false (Hết sách)";
+                    dsSach.innerHTML += `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${sach.maSach}</td>
+                            <td>${sach.tenSach}</td>
+                            <td>${sach.namXuatBan}</td>
+                            <td>${sach.soQuyen}</td>
+                            <td>${trangThaiText}</td>
+                            <td><button onclick="muonSachBoPhan(${i})">Mượn</button></td>
+                        </tr>
+                    `;
+                });
+            }
+
+            function themSachMoi() {
+                let maSach = prompt("Nhập mã số sách:");
+                if (!maSach) return;
+                let tenSach = prompt("Nhập tên sách:");
+                if (!tenSach) return;
+                let namXuatBan = prompt("Nhập năm xuất bản:");
+                let soQuyen = prompt("Nhập số lượng quyển:");
+
+                let sachMoi = new Sach(maSach, tenSach, namXuatBan, soQuyen);
+                danhSachSach.push(sachMoi);
+
+                alert("Thêm sách mới thành công!");
+                hienThiDanhSach();
+            }
+
+            function muonSachBoPhan(index) {
+                if (danhSachSach[index].muonSach()) {
+                    alert(
+                        "Mượn thành công sách: " + danhSachSach[index].tenSach,
+                    );
+                    hienThiDanhSach();
+                } else {
+                    alert("Sách này hiện đã cho mượn hết (Tình trạng: false)!");
+                }
+            }
+
+            hienThiDanhSach();
+        </script>
+    </body>
+</html>
